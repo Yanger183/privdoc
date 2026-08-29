@@ -144,6 +144,11 @@ ruff check .           # 代码检查 / lint
 参与贡献请见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 *See CONTRIBUTING.md for guidelines.*
 
+## 🙌 Contributors / 协作者
+
+- **PrivDoc Contributors** — the community & maintainers
+- **TraeCode** — co-author & development partner
+
 ## 🗺 Roadmap / 路线图
 
 - [ ] 通过可配置提示词支持中英双语提问 / bilingual queries via configurable prompts

@@ -9,7 +9,10 @@ description = "Local-first, privacy-preserving Q&A over your own documents with 
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "PrivDoc Contributors" }]
+authors = [
+    { name = "PrivDoc Contributors" },
+    { name = "TraeCode" },
+]
 keywords = ["rag", "llm", "ollama", "privacy", "local-first", "document-qna", "chromadb"]
 classifiers = [
     "Development Status :: 3 - Alpha",
