@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "privdoc"
+version = "0.1.0"
+description = "Local-first, privacy-preserving Q&A over your own documents with Retrieval-Augmented Generation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "PrivDoc Contributors" }]
+keywords = ["rag", "llm", "ollama", "privacy", "local-first", "document-qna", "chromadb"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "httpx>=0.27",
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+store = ["chromadb>=0.5"]
+cli = ["typer>=0.12", "rich>=13.0"]
+ui = ["gradio>=4.0"]
+dev = [
+    "chromadb>=0.5",
+    "typer>=0.12",
+    "rich>=13.0",
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+privdoc = "privdoc.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/privdoc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+# Typer legitimately uses Option()/Argument() calls in signature defaults.
+[tool.ruff.lint.per-file-ignores]
+"src/privdoc/cli.py" = ["B008"]

@@ -1,0 +1,31 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+venv/
+.venv/
+.env
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ===== Runtime / user data =====
+# PrivDoc stores indexes and caches locally by default
+.privdoc/
+index/*
+!index/.gitkeep
+
+# ===== Editors / OS =====
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ===== Notebooks checkpoints =====
+.ipynb_checkpoints/
